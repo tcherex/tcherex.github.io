@@ -1,0 +1,103 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const jogos = await getCollection('jogos');
+  return jogos.map((jogo) => ({ params: { id: jogo.id }, props: { jogo } }));
+}
+
+const { jogo } = Astro.props;
+const { titulo, repo, genero, status, resumo, tags, cor } = jogo.data;
+const { Content } = await render(jogo);
+const jogar = `https://tcherex.github.io/${repo}/`;
+const codigo = `https://github.com/tcherex/${repo}`;
+---
+
+<Base titulo={titulo} descricao={resumo} imagem={`/jogos/${repo}.png`}>
+  <section class="secao" style={`--cor: ${cor}`}>
+    <div class="container">
+      <a class="voltar" href="/jogos/">← Todos os jogos</a>
+      <div class="cabecalho">
+        <div>
+          <p class="sobretitulo">{genero} · {status}</p>
+          <h1>{titulo}</h1>
+          <p class="resumo">{resumo}</p>
+          <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
+          <div class="acoes">
+            <a class="botao" href={jogar}>▶ Jogar no navegador</a>
+            <a class="botao secundario" href={codigo}>Código no GitHub</a>
+          </div>
+        </div>
+        <a href={jogar} class="capa">
+          <img src={`/jogos/${repo}.png`} alt={`Tela de título de ${titulo}`} width="960" height="540" />
+        </a>
+      </div>
+      <div class="prosa">
+        <Content />
+        <p class="aviso">
+          Funciona melhor no computador, com teclado. Código sob PolyForm Noncommercial; arte e textos sob CC BY-NC-ND 4.0.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .voltar {
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+  .cabecalho {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2.5rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+  .resumo {
+    font-size: 1.2rem;
+  }
+  .capa img {
+    border: 3px solid var(--roxo);
+    border-radius: var(--raio);
+    box-shadow: 8px 8px 0 var(--cor);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+  }
+  .tags li {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.1em 0.7em;
+    border: 2px solid var(--roxo);
+    border-radius: 999px;
+    background: #fff;
+  }
+  .acoes {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .aviso {
+    font-size: 0.9rem;
+    color: var(--suave);
+    border-top: 2px dashed rgba(59, 42, 99, 0.25);
+    padding-top: 1rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 760px) {
+    .cabecalho {
+      grid-template-columns: 1fr;
+    }
+    .capa {
+      order: -1;
+    }
+  }
+</style>

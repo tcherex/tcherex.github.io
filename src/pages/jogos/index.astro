@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CartaoJogo from '../../components/CartaoJogo.astro';
+
+const jogos = (await getCollection('jogos')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+<Base titulo="Jogos" descricao="Todos os jogos da Tchê-Rex, jogáveis direto no navegador.">
+  <section class="secao">
+    <div class="container">
+      <p class="sobretitulo">{jogos.length} protótipos jogáveis</p>
+      <h1>Jogos</h1>
+      <p class="intro">
+        Todos rodam no navegador, no computador. A arte e o som são gerados por código, e o código está aberto
+        no <a href="https://github.com/tcherex">GitHub</a>.
+      </p>
+      <div class="grade">
+        {jogos.map((jogo) => <CartaoJogo jogo={jogo} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    max-width: 60ch;
+    margin-bottom: 2.5rem;
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+</style>

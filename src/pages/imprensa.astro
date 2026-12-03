@@ -1,0 +1,172 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const jogos = (await getCollection('jogos')).sort((a, b) => a.data.ordem - b.data.ordem);
+
+const marca = [
+  { arquivo: 'logo-completo-1500x400.png', nome: 'Logo completo (PNG)', fundo: 'claro' },
+  { arquivo: 'b-rex-de-cuia-completo.svg', nome: 'Logo completo (SVG)', fundo: 'claro' },
+  { arquivo: 'icone-1024.png', nome: 'Ícone (PNG 1024)', fundo: 'claro' },
+  { arquivo: 'simbolo-1024.png', nome: 'Símbolo (PNG 1024)', fundo: 'claro' },
+  { arquivo: 'selo-metal-1024.png', nome: 'Selo modo metal (PNG 1024)', fundo: 'escuro' },
+];
+
+const cores = [
+  ['Verde rex', '#3DBE6B'],
+  ['Roxo noite', '#3B2A63'],
+  ['Amarelo sol', '#FFD23F'],
+  ['Rosa', '#FF5FA2'],
+  ['Laranja', '#FF8A3D'],
+  ['Creme', '#FFF6E5'],
+  ['Preto metal', '#0E0E10'],
+  ['Vermelho lenço', '#C8102E'],
+];
+---
+
+<Base titulo="Imprensa" descricao="Press kit da Tchê-Rex Games: logos, cores, fatos e imagens dos jogos.">
+  <section class="secao">
+    <div class="container">
+      <p class="sobretitulo">Press kit</p>
+      <h1>Imprensa e criadores de conteúdo</h1>
+      <p class="intro">
+        Pode usar este material para falar da Tchê-Rex e dos jogos, em matérias, vídeos e streams. Só não altere
+        o logo nem use a marca como se fosse sua.
+      </p>
+
+      <h2>Fatos rápidos</h2>
+      <dl class="fatos">
+        <div><dt>Estúdio</dt><dd>Tchê-Rex Games</dd></div>
+        <div><dt>Fundação</dt><dd>2026, Rio Grande do Sul, Brasil</dd></div>
+        <div><dt>Equipe</dt><dd>Alysson Borges (design, código, arte e som)</dd></div>
+        <div><dt>Jogos</dt><dd>{jogos.length} protótipos jogáveis no navegador</dd></div>
+        <div><dt>Tecnologia</dt><dd>Phaser 3, TypeScript, Vite</dd></div>
+        <div><dt>Contato</dt><dd><a href="https://github.com/dunkelhai">@dunkelhai no GitHub</a></dd></div>
+      </dl>
+
+      <h2>Logos</h2>
+      <ul class="grade-marca">
+        {
+          marca.map((m) => (
+            <li class={m.fundo}>
+              <img src={`/marca/${m.arquivo}`} alt="" loading="lazy" />
+              <a href={`/marca/${m.arquivo}`} download>{m.nome}</a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>Cores</h2>
+      <ul class="cores">
+        {
+          cores.map(([nome, hex]) => (
+            <li>
+              <span style={`background:${hex}`} />
+              <b>{nome}</b>
+              <code>{hex}</code>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>Imagens dos jogos</h2>
+      <ul class="grade-jogos">
+        {
+          jogos.map((j) => (
+            <li>
+              <img src={`/jogos/${j.data.repo}.png`} alt={`Tela de título de ${j.data.titulo}`} loading="lazy" width="960" height="540" />
+              <a href={`/jogos/${j.data.repo}.png`} download>{j.data.titulo} (PNG 960×540)</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h2 {
+    margin-top: 3rem;
+  }
+  .intro {
+    max-width: 62ch;
+  }
+  .fatos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+  .fatos div {
+    background: #fff;
+    border: 3px solid var(--roxo);
+    border-radius: var(--raio);
+    padding: 0.8rem 1rem;
+  }
+  .fatos dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--suave);
+  }
+  .fatos dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .grade-marca,
+  .grade-jogos,
+  .cores {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .grade-marca {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  .grade-marca li,
+  .grade-jogos li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-weight: 700;
+  }
+  .grade-marca img {
+    height: 160px;
+    width: 100%;
+    object-fit: contain;
+    padding: 1rem;
+    border: 3px solid var(--roxo);
+    border-radius: var(--raio);
+    background: #fff;
+  }
+  .grade-marca .escuro img {
+    background: var(--preto);
+  }
+  .grade-jogos {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .grade-jogos img {
+    border: 3px solid var(--roxo);
+    border-radius: 12px;
+  }
+  .cores {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+  .cores li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 0.7rem;
+    align-items: center;
+  }
+  .cores span {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 3px solid var(--roxo);
+  }
+</style>

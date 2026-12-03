@@ -1,0 +1,221 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  imagem?: string;
+}
+
+const {
+  titulo,
+  descricao = 'Tchê-Rex Games: jogos 2D indie com folclore gaúcho, ruínas das Missões e um T-rex de cuia.',
+  imagem = '/marca/logo-completo-1500x400.png',
+} = Astro.props;
+
+const tituloCompleto = titulo ? `${titulo} · Tchê-Rex Games` : 'Tchê-Rex Games';
+const url = new URL(Astro.url.pathname, Astro.site);
+const imagemUrl = new URL(imagem, Astro.site);
+const atual = Astro.url.pathname;
+
+const menu = [
+  { href: '/jogos/', rotulo: 'Jogos' },
+  { href: '/devlog/', rotulo: 'Devlog' },
+  { href: '/sobre/', rotulo: 'Sobre' },
+  { href: '/imprensa/', rotulo: 'Imprensa' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#3B2A63" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Tchê-Rex Games" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagemUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Devlog da Tchê-Rex" href="/devlog/rss.xml" />
+  </head>
+  <body>
+    <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="container topo-linha">
+        <a href="/" class="marca" aria-label="Tchê-Rex Games, página inicial">
+          <img src="/marca/b-rex-de-cuia-icone.svg" alt="" width="44" height="44" />
+          <span>Tchê-<b>Rex</b></span>
+        </a>
+        <nav aria-label="Principal">
+          <ul>
+            {
+              menu.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={atual.startsWith(item.href) ? 'page' : undefined}>
+                    {item.rotulo}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-grade">
+        <div>
+          <img src="/marca/b-rex-de-cuia-simbolo.svg" alt="" width="72" height="72" />
+          <p><b>Tchê-Rex Games</b><br />Jogos 2D indie do pampa missioneiro.</p>
+        </div>
+        <div>
+          <p class="rodape-titulo">Por aí</p>
+          <ul>
+            <li><a href="https://github.com/tcherex">GitHub</a></li>
+            <li><a href="/devlog/rss.xml">RSS do devlog</a></li>
+          </ul>
+        </div>
+        <div class="rodape-licenca">
+          <p class="rodape-titulo">Licença</p>
+          <p>
+            Código sob <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial</a>,
+            arte e textos sob <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br">CC BY-NC-ND 4.0</a>.
+            Nome e logo Tchê-Rex reservados.
+          </p>
+        </div>
+      </div>
+      <p class="container rodape-fim">© {new Date().getFullYear()} Alysson Borges · Feito com chimarrão e heavy metal.</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 246, 229, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 3px solid var(--roxo);
+  }
+  .topo-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 68px;
+    flex-wrap: wrap;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--roxo);
+  }
+  .marca b {
+    color: var(--verde);
+    font-weight: 600;
+  }
+  nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    display: block;
+    padding: 0.4em 0.85em;
+    border-radius: 999px;
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--roxo);
+  }
+  nav a:hover {
+    background: rgba(61, 190, 107, 0.18);
+    color: var(--roxo);
+  }
+  nav a[aria-current='page'] {
+    background: var(--roxo);
+    color: var(--creme);
+  }
+
+  @media (max-width: 560px) {
+    .topo {
+      position: static;
+    }
+    .topo-linha {
+      justify-content: center;
+      padding-block: 0.5rem;
+      gap: 0.3rem;
+    }
+    .marca {
+      font-size: 1.3rem;
+    }
+    .marca img {
+      width: 36px;
+      height: 36px;
+    }
+    nav a {
+      padding: 0.3em 0.6em;
+      font-size: 0.95rem;
+    }
+  }
+
+  .rodape {
+    background: var(--roxo);
+    color: var(--creme);
+    padding-block: 3rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .rodape a {
+    color: var(--creme);
+    text-decoration-color: var(--amarelo);
+  }
+  .rodape-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .rodape-grade ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .rodape-titulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    color: var(--amarelo);
+    margin-bottom: 0.3rem;
+  }
+  .rodape-licenca p:last-child {
+    font-size: 0.9rem;
+  }
+  .rodape-fim {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 246, 229, 0.2);
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+</style>

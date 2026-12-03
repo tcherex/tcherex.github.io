@@ -1,0 +1,95 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  jogo: CollectionEntry<'jogos'>;
+}
+
+const { jogo } = Astro.props;
+const { titulo, repo, genero, status, resumo, cor } = jogo.data;
+---
+
+<article class="cartao" style={`--cor: ${cor}`}>
+  <a href={`/jogos/${jogo.id}/`} class="capa" tabindex="-1" aria-hidden="true">
+    <img src={`/jogos/${repo}.png`} alt="" width="960" height="540" loading="lazy" />
+  </a>
+  <div class="corpo">
+    <p class="meta"><span>{genero}</span><span class="status">{status}</span></p>
+    <h3><a href={`/jogos/${jogo.id}/`}>{titulo}</a></h3>
+    <p class="resumo">{resumo}</p>
+    <div class="acoes">
+      <a class="botao" href={`https://tcherex.github.io/${repo}/`}>▶ Jogar</a>
+      <a class="detalhes" href={`/jogos/${jogo.id}/`}>Detalhes</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .cartao {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 3px solid var(--roxo);
+    border-radius: var(--raio);
+    box-shadow: 6px 6px 0 var(--cor);
+    overflow: hidden;
+    transition: transform 0.15s;
+  }
+  .cartao:hover {
+    transform: translateY(-4px);
+  }
+  .capa {
+    border-bottom: 3px solid var(--roxo);
+    aspect-ratio: 16 / 9;
+    background: var(--preto);
+  }
+  .capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.1rem 1.25rem 1.3rem;
+    flex: 1;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--suave);
+  }
+  .status {
+    background: rgba(61, 190, 107, 0.18);
+    color: #1f7a43;
+    padding: 0 0.6em;
+    border-radius: 999px;
+  }
+  h3 {
+    margin: 0;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  .resumo {
+    margin: 0 0 0.6rem;
+    flex: 1;
+  }
+  .acoes {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .acoes .botao {
+    font-size: 0.95rem;
+    padding: 0.45em 1.05em;
+  }
+  .detalhes {
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CartaoJogo from '../components/CartaoJogo.astro';
+
+const jogos = (await getCollection('jogos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const destaque = jogos.find((j) => j.data.destaque) ?? jogos[0];
+const outros = jogos.filter((j) => j.id !== destaque.id).slice(0, 3);
+const posts = (await getCollection('devlog')).sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf()).slice(0, 3);
+const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base>
+  <section class="heroi">
+    <div class="container heroi-grade">
+      <div>
+        <p class="sobretitulo">Estúdio indie do Rio Grande do Sul</p>
+        <h1>Jogos com sotaque, lenda e <span class="destaque">um pouco de metal</span>.</h1>
+        <p class="lead">
+          A Tchê-Rex faz jogos 2D pequenos e caprichados sobre o folclore gaúcho, as ruínas das Missões e
+          tudo o que dá vontade de contar no galpão. Todos rodam direto no navegador.
+        </p>
+        <div class="heroi-acoes">
+          <a class="botao" href="/jogos/">Ver os jogos</a>
+          <a class="botao secundario" href="/devlog/">Ler o devlog</a>
+        </div>
+      </div>
+      <img class="mascote" src="/marca/b-rex-de-cuia-simbolo.svg" alt="O mascote da Tchê-Rex: um T-rex verde de lenço vermelho segurando uma cuia de chimarrão" width="360" height="360" />
+    </div>
+  </section>
+
+  <section class="metal secao">
+    <div class="container destaque-grade">
+      <a href={`https://tcherex.github.io/${destaque.data.repo}/`} class="destaque-capa">
+        <img src={`/jogos/${destaque.data.repo}.png`} alt={`Tela de título de ${destaque.data.titulo}`} width="960" height="540" />
+      </a>
+      <div>
+        <p class="sobretitulo">Em destaque · modo metal</p>
+        <h2>{destaque.data.titulo}</h2>
+        <p>{destaque.data.resumo}</p>
+        <p class="meta-metal">{destaque.data.genero} · {destaque.data.status}</p>
+        <a class="botao" href={`https://tcherex.github.io/${destaque.data.repo}/`}>▶ Jogar agora</a>
+        <a class="link-detalhes" href={`/jogos/${destaque.id}/`}>Detalhes e controles</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="titulo-linha">
+        <div>
+          <p class="sobretitulo">Protótipos jogáveis</p>
+          <h2>Mais jogos</h2>
+        </div>
+        <a href="/jogos/">Todos os {jogos.length} jogos →</a>
+      </div>
+      <div class="grade-jogos">
+        {outros.map((jogo) => <CartaoJogo jogo={jogo} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao devlog-faixa">
+    <div class="container">
+      <div class="titulo-linha">
+        <div>
+          <p class="sobretitulo">Bastidores</p>
+          <h2>Devlog</h2>
+        </div>
+        <a href="/devlog/">Todos os posts →</a>
+      </div>
+      <ul class="lista-posts">
+        {
+          posts.map((post) => (
+            <li>
+              <time datetime={post.data.data.toISOString()}>{fmt.format(post.data.data)}</time>
+              <a href={`/devlog/${post.id}/`}>{post.data.titulo}</a>
+              <p>{post.data.resumo}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .heroi {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background:
+      radial-gradient(circle at 85% 40%, rgba(255, 95, 162, 0.25), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(61, 190, 107, 0.2), transparent 40%);
+  }
+  .heroi-grade {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+  .destaque {
+    background: linear-gradient(transparent 60%, var(--amarelo) 60%);
+  }
+  .lead {
+    font-size: 1.2rem;
+    max-width: 52ch;
+  }
+  .heroi-acoes {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .mascote {
+    width: min(360px, 100%);
+    justify-self: center;
+    filter: drop-shadow(6px 6px 0 var(--roxo));
+    animation: balanco 4s ease-in-out infinite;
+  }
+  @keyframes balanco {
+    50% {
+      transform: rotate(-3deg) translateY(-6px);
+    }
+  }
+
+  .destaque-grade {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .destaque-grade h2 {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    margin-bottom: 0.2em;
+  }
+  .destaque-capa img {
+    border: 3px solid var(--ouro);
+    border-radius: var(--raio);
+    box-shadow: 8px 8px 0 var(--vermelho);
+  }
+  .meta-metal {
+    color: var(--ouro);
+    font-weight: 700;
+  }
+  .link-detalhes {
+    margin-left: 1rem;
+    font-weight: 700;
+  }
+
+  .titulo-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .titulo-linha > a {
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .grade-jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .devlog-faixa {
+    background: #fff;
+    border-block: 3px solid var(--roxo);
+  }
+  .lista-posts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .lista-posts time {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--suave);
+  }
+  .lista-posts a {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.35rem;
+  }
+  .lista-posts p {
+    margin: 0.2rem 0 0;
+  }
+
+  @media (max-width: 760px) {
+    .heroi-grade,
+    .destaque-grade {
+      grid-template-columns: 1fr;
+    }
+    .mascote {
+      order: -1;
+      width: 160px;
+    }
+    .heroi-grade {
+      gap: 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mascote {
+      animation: none;
+    }
+  }
+</style>

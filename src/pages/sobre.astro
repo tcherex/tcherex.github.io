@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Sobre" descricao="Quem faz a Tchê-Rex e no que a gente acredita.">
+  <section class="secao">
+    <div class="container sobre-grade">
+      <div class="prosa">
+        <p class="sobretitulo">Sobre</p>
+        <h1>Um rex, uma cuia e muita lenda</h1>
+        <p>
+          A Tchê-Rex Games é um estúdio indie de uma pessoa só, feito por <b>Alysson Borges</b> nas horas que
+          sobram entre o trabalho e a sala de aula. Os jogos nascem pequenos, em Phaser e TypeScript, e crescem
+          conforme as pessoas jogam e comentam.
+        </p>
+        <p>
+          O sotaque vem do Sul: das ruínas das Missões, das lendas do pampa, do galpão e do chimarrão. A
+          trilha sonora da produção, quase sempre, é power metal.
+        </p>
+
+        <h2>Manifesto <small>(rascunho)</small></h2>
+        <ol class="manifesto">
+          <li>Jogo pequeno e terminado vale mais que jogo enorme na gaveta.</li>
+          <li>Nossas lendas merecem ser jogadas, contadas com respeito e com graça.</li>
+          <li>Todo jogo roda no navegador, de graça, enquanto for protótipo.</li>
+          <li>O código fica aberto para quem quer aprender, nunca para quem quer revender.</li>
+          <li>Quando o chefe aparece, o rex vira metal.</li>
+        </ol>
+
+        <h2>Licenças</h2>
+        <p>
+          O código dos jogos é aberto para estudar, modificar e usar em aula sob a
+          <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.
+          Arte, música, personagens e textos ficam sob a
+          <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br">CC BY-NC-ND 4.0</a>. Nenhuma das
+          duas permite uso comercial. O nome e o logo Tchê-Rex são reservados.
+        </p>
+        <p>Quer contribuir? Leia o <a href="https://github.com/tcherex/.github/blob/main/CONTRIBUTING.md">guia de contribuição</a>.</p>
+      </div>
+      <img class="selo" src="/marca/c-rex-selo-metal-simbolo.svg" alt="Selo modo metal: o T-rex rugindo dentro de um anel dourado" width="280" height="280" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sobre-grade {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: start;
+  }
+  h2 small {
+    font-size: 0.55em;
+    color: var(--suave);
+    font-weight: 500;
+  }
+  .manifesto {
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: 1.2rem;
+    color: var(--roxo);
+    padding-left: 1.4rem;
+  }
+  .manifesto li {
+    margin-bottom: 0.4rem;
+  }
+  .manifesto li::marker {
+    color: var(--verde);
+    font-weight: 600;
+  }
+  .selo {
+    width: 280px;
+    position: sticky;
+    top: 100px;
+  }
+  @media (max-width: 760px) {
+    .sobre-grade {
+      grid-template-columns: 1fr;
+    }
+    .selo {
+      position: static;
+      width: 180px;
+      order: -1;
+    }
+  }
+</style>
