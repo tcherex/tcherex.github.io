@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import fotoAlysson from '../assets/pessoas/alysson.png';
+import fotoLarissa from '../assets/pessoas/larissa.png';
 
 const jogos = (await getCollection('jogos')).sort((a, b) => a.data.ordem - b.data.ordem);
 
@@ -11,6 +14,11 @@ const marca = [
   { arquivo: 'tcherex-horizontal-negativo.png', nome: 'Horizontal para fundo escuro', fundo: 'escuro' },
   { arquivo: 'tcherex-vertical-negativo.png', nome: 'Vertical para fundo escuro', fundo: 'escuro' },
   { arquivo: 'avatar-512.png', nome: 'Avatar (512 × 512)', fundo: 'claro' },
+];
+
+const equipe = [
+  { nome: 'Alysson Borges', papel: 'Fundador, game design e código', foto: fotoAlysson, arquivo: 'alysson-borges.png' },
+  { nome: 'Larissa Pellini', papel: 'Direção visual, marketing e arte', foto: fotoLarissa, arquivo: 'larissa-pellini.png' },
 ];
 
 const cores = [
@@ -40,11 +48,25 @@ const cores = [
       <dl class="fatos">
         <div><dt>Estúdio</dt><dd>Tchê-Rex Games</dd></div>
         <div><dt>Fundação</dt><dd>2026, Rio Grande do Sul, Brasil</dd></div>
-        <div><dt>Equipe</dt><dd>Alysson Borges (design, código, arte e som)</dd></div>
+        <div><dt>Equipe</dt><dd>Alysson Borges (game design e código) e Larissa Pellini (direção visual, marketing e arte)</dd></div>
         <div><dt>Jogos</dt><dd>{jogos.length} protótipos jogáveis no navegador</dd></div>
         <div><dt>Tecnologia</dt><dd>Phaser 3, TypeScript, Vite</dd></div>
         <div><dt>Contato</dt><dd><a href="https://github.com/dunkelhai">@dunkelhai no GitHub</a></dd></div>
       </dl>
+
+      <h2>Equipe</h2>
+      <ul class="grade-equipe">
+        {
+          equipe.map((p) => (
+            <li>
+              <Image src={p.foto} alt={`Foto de ${p.nome}`} width={200} densities={[1, 2]} />
+              <b>{p.nome}</b>
+              <span>{p.papel}</span>
+              <a href={`/equipe/${p.arquivo}`} download>Baixar foto (PNG)</a>
+            </li>
+          ))
+        }
+      </ul>
 
       <h2>Logos</h2>
       <ul class="grade-marca">
@@ -115,6 +137,41 @@ const cores = [
   .fatos dd {
     margin: 0;
     font-weight: 700;
+  }
+  .grade-equipe {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+  }
+  .grade-equipe li {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.2rem;
+    width: 220px;
+  }
+  .grade-equipe img {
+    width: 200px;
+    height: auto;
+    margin-bottom: 0.4rem;
+  }
+  .grade-equipe b {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--roxo);
+  }
+  .grade-equipe span {
+    color: var(--suave);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .grade-equipe a {
+    font-weight: 700;
+    margin-top: 0.3rem;
   }
   .grade-marca,
   .grade-jogos,

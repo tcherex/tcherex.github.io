@@ -2,7 +2,40 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import emblema from '../assets/marca/tcherex-emblema-512.png';
-import foto from '../assets/pessoas/alysson.png';
+import fotoAlysson from '../assets/pessoas/alysson.png';
+import fotoLarissa from '../assets/pessoas/larissa.png';
+
+const equipe = [
+  {
+    nome: 'Alysson Borges',
+    foto: fotoAlysson,
+    cargo: 'Fundador e desenvolvedor',
+    selo: 'Game design e código',
+    bio: 'Desenvolvedor, professor de programação e IA e graduado em jogos. Gaúcho missioneiro, transforma as lendas e as ruínas da própria terra em jogos pequenos, bem-feitos e com sotaque.',
+    topicos: [
+      'Desenha e programa cada jogo, do primeiro protótipo ao polimento',
+      'Pesquisa o folclore gaúcho e a história das Missões para contar tudo com respeito',
+      'Faz o som e a arte dos protótipos por código, em pixel art, vetor e Web Audio',
+      'Abre o processo no devlog e no código, para quem quiser aprender junto',
+    ],
+    fora: 'Fora da Tchê-Rex, é diretor de tecnologia do',
+    github: 'dunkelhai',
+  },
+  {
+    nome: 'Larissa Pellini',
+    foto: fotoLarissa,
+    cargo: 'Parceira na direção visual, no marketing e na arte',
+    selo: 'Visual e comunicação',
+    bio: 'Especialista em marketing e fotógrafa profissional. É parceira da Tchê-Rex no jeito como o estúdio e os jogos aparecem para o mundo, da identidade visual às redes.',
+    topicos: [
+      'Cuida da direção visual da marca e dos jogos',
+      'Planeja o marketing e a presença do estúdio nas redes',
+      'Ajuda nas artes de divulgação, capas e materiais dos jogos',
+    ],
+    fora: 'Fora da Tchê-Rex, é diretora de marketing do',
+    github: 'lari-pellini',
+  },
+];
 ---
 
 <Base titulo="Sobre" descricao="Quem faz a Tchê-Rex e no que a gente acredita.">
@@ -12,9 +45,10 @@ import foto from '../assets/pessoas/alysson.png';
         <p class="sobretitulo">Sobre</p>
         <h1>Um rex, uma cuia e muita lenda</h1>
         <p>
-          A Tchê-Rex Games é um estúdio indie de uma pessoa só, feito por <b>Alysson Borges</b> nas horas que
-          sobram entre o trabalho e a sala de aula. Os jogos nascem pequenos, em Phaser e TypeScript, e crescem
-          conforme as pessoas jogam e comentam.
+          A Tchê-Rex Games é um estúdio indie pequeno. <b>Alysson Borges</b> faz os jogos nas horas que sobram
+          entre o trabalho e a sala de aula, com a parceria de <b>Larissa Pellini</b> na direção visual, no
+          marketing e na arte. Os jogos nascem pequenos, em Phaser e TypeScript, e crescem conforme as pessoas
+          jogam e comentam.
         </p>
         <p>
           O sotaque vem do Sul: das ruínas das Missões, das lendas do pampa, do galpão e do chimarrão. A
@@ -22,32 +56,27 @@ import foto from '../assets/pessoas/alysson.png';
         </p>
 
         <h2>Quem faz</h2>
-        <article class="pessoa">
-          <div class="pessoa-foto">
-            <Image src={foto} alt="Foto de Alysson Borges" width={180} densities={[1, 2]} />
-            <span class="selo-pessoa">Game dev solo</span>
-          </div>
-          <div class="pessoa-texto">
-            <h3>Alysson Borges</h3>
-            <p class="cargo">Fundador e desenvolvedor</p>
-            <p>
-              Desenvolvedor, professor de programação e IA e graduado em jogos. Gaúcho missioneiro, transforma
-              as lendas e as ruínas da própria terra em jogos pequenos, bem-feitos e com sotaque.
-            </p>
-            <ul>
-              <li>Desenha e programa cada jogo, do primeiro protótipo ao polimento</li>
-              <li>Pesquisa o folclore gaúcho e a história das Missões para contar tudo com respeito</li>
-              <li>Faz a arte e o som por código, em pixel art, vetor e Web Audio</li>
-              <li>Abre o processo no devlog e no código, para quem quiser aprender junto</li>
-            </ul>
-            <p class="fora">
-              Fora da Tchê-Rex, é diretor de tecnologia do <a href="https://genno.app">GENNO</a>, app de reprodução e
-              prontuário para veterinários de cavalos que funciona sem internet. São projetos separados: a Tchê-Rex
-              não usa código nem material do GENNO.
-            </p>
-            <p class="links-pessoa"><a href="https://github.com/dunkelhai">@dunkelhai no GitHub</a></p>
-          </div>
-        </article>
+        {
+          equipe.map((p) => (
+            <article class="pessoa">
+              <div class="pessoa-foto">
+                <Image src={p.foto} alt={`Foto de ${p.nome}`} width={180} densities={[1, 2]} />
+                <span class="selo-pessoa">{p.selo}</span>
+              </div>
+              <div class="pessoa-texto">
+                <h3>{p.nome}</h3>
+                <p class="cargo">{p.cargo}</p>
+                <p>{p.bio}</p>
+                <ul>{p.topicos.map((t) => <li>{t}</li>)}</ul>
+                <p class="fora">
+                  {p.fora} <a href="https://genno.app">GENNO</a>, app de reprodução e prontuário para veterinários de
+                  cavalos. São projetos separados: a Tchê-Rex não usa código nem material do GENNO.
+                </p>
+                <p class="links-pessoa"><a href={`https://github.com/${p.github}`}>@{p.github} no GitHub</a></p>
+              </div>
+            </article>
+          ))
+        }
 
         <h2>Manifesto</h2>
         <ol class="manifesto">
@@ -109,7 +138,7 @@ import foto from '../assets/pessoas/alysson.png';
     border-radius: var(--raio);
     box-shadow: 6px 6px 0 var(--verde);
     padding: 1.5rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.75rem;
   }
   .pessoa-foto {
     display: grid;
