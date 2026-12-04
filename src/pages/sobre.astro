@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import emblema from '../assets/marca/tcherex-emblema-512.png';
+import foto from '../assets/pessoas/alysson.png';
 ---
 
 <Base titulo="Sobre" descricao="Quem faz a Tchê-Rex e no que a gente acredita.">
@@ -19,6 +20,34 @@ import emblema from '../assets/marca/tcherex-emblema-512.png';
           O sotaque vem do Sul: das ruínas das Missões, das lendas do pampa, do galpão e do chimarrão. A
           trilha sonora da produção, quase sempre, é power metal.
         </p>
+
+        <h2>Quem faz</h2>
+        <article class="pessoa">
+          <div class="pessoa-foto">
+            <Image src={foto} alt="Foto de Alysson Borges" width={180} densities={[1, 2]} />
+            <span class="selo-pessoa">Game dev solo</span>
+          </div>
+          <div class="pessoa-texto">
+            <h3>Alysson Borges</h3>
+            <p class="cargo">Fundador e desenvolvedor</p>
+            <p>
+              Desenvolvedor, professor de programação e IA e graduado em jogos. Gaúcho missioneiro, transforma
+              as lendas e as ruínas da própria terra em jogos pequenos, bem-feitos e com sotaque.
+            </p>
+            <ul>
+              <li>Desenha e programa cada jogo, do primeiro protótipo ao polimento</li>
+              <li>Pesquisa o folclore gaúcho e a história das Missões para contar tudo com respeito</li>
+              <li>Faz a arte e o som por código, em pixel art, vetor e Web Audio</li>
+              <li>Abre o processo no devlog e no código, para quem quiser aprender junto</li>
+            </ul>
+            <p class="fora">
+              Fora da Tchê-Rex, é diretor de tecnologia do <a href="https://genno.app">GENNO</a>, app de reprodução e
+              prontuário para veterinários de cavalos que funciona sem internet. São projetos separados: a Tchê-Rex
+              não usa código nem material do GENNO.
+            </p>
+            <p class="links-pessoa"><a href="https://github.com/dunkelhai">@dunkelhai no GitHub</a></p>
+          </div>
+        </article>
 
         <h2>Manifesto</h2>
         <ol class="manifesto">
@@ -70,6 +99,62 @@ import emblema from '../assets/marca/tcherex-emblema-512.png';
     color: var(--verde);
     font-weight: 600;
   }
+  .pessoa {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    background: #fff;
+    border: 3px solid var(--roxo);
+    border-radius: var(--raio);
+    box-shadow: 6px 6px 0 var(--verde);
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .pessoa-foto {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+  }
+  .pessoa-foto img {
+    width: 180px;
+    height: auto;
+  }
+  .selo-pessoa {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 0.85rem;
+    background: rgba(61, 190, 107, 0.18);
+    color: #1f7a43;
+    padding: 0.15em 0.8em;
+    border-radius: 999px;
+  }
+  .pessoa-texto h3 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+  .cargo {
+    margin: 0 0 0.6rem;
+    font-weight: 700;
+    color: var(--suave);
+  }
+  .pessoa-texto ul {
+    padding-left: 1.2rem;
+    margin: 0 0 0.8rem;
+  }
+  .pessoa-texto li::marker {
+    color: var(--verde);
+  }
+  .fora {
+    font-size: 0.95rem;
+    color: var(--suave);
+    border-top: 2px dashed rgba(59, 42, 99, 0.2);
+    padding-top: 0.8rem;
+  }
+  .links-pessoa {
+    margin: 0;
+    font-weight: 700;
+  }
   .selo {
     width: 280px;
     height: auto;
@@ -79,6 +164,11 @@ import emblema from '../assets/marca/tcherex-emblema-512.png';
   @media (max-width: 760px) {
     .sobre-grade {
       grid-template-columns: 1fr;
+    }
+    .pessoa {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: left;
     }
     .selo {
       position: static;
