@@ -1,6 +1,9 @@
 # tcherex.github.io
 
-Site da **Tchê-Rex Games**: https://tcherex.github.io
+Site da **Tchê-Rex Games**: https://tcherex.com
+
+O domínio está na GoDaddy (registros A/AAAA do `@` apontando para o GitHub Pages e `www` como CNAME
+para `tcherex.github.io`) e é configurado em Settings → Pages deste repositório.
 
 Feito com [Astro](https://astro.build). Publicado no GitHub Pages por `.github/workflows/deploy.yml` a cada push no `main`.
 
@@ -24,7 +27,7 @@ npm run build    # gera dist/
 
 Os campos de cada jogo e post estão em `src/content.config.ts`. Se faltar um campo, o build avisa.
 
-> Nenhuma página de topo pode ter o nome de um repositório de jogo: `tcherex.github.io/<repo>/` é o
+> Nenhuma página de topo pode ter o nome de um repositório de jogo: `tcherex.com/<repo>/` é o
 > GitHub Pages do próprio jogo.
 
 ## Licença

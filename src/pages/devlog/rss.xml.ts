@@ -5,7 +5,7 @@ const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = site ?? new URL('https://tcherex.github.io');
+  const base = site ?? new URL('https://tcherex.com');
   const posts = (await getCollection('devlog')).sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
 
   const itens = posts
