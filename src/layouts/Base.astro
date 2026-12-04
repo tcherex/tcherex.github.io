@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import '../styles/global.css';
+import { emJson } from '../lib/dados-estruturados';
 import logoHorizontal from '../assets/marca/tcherex-horizontal-600.png';
 import logoNegativo from '../assets/marca/tcherex-horizontal-negativo-600.png';
 
@@ -8,12 +9,15 @@ interface Props {
   titulo?: string;
   descricao?: string;
   imagem?: string;
+  /** Ficha schema.org (JSON-LD) da página. */
+  dados?: unknown;
 }
 
 const {
   titulo,
   descricao = 'Tchê-Rex Games: jogos 2D indie com folclore gaúcho, ruínas das Missões e um T-rex de cuia.',
   imagem = '/marca/og-1200x630.png',
+  dados,
 } = Astro.props;
 
 const tituloCompleto = titulo ? `${titulo} · Tchê-Rex Games` : 'Tchê-Rex Games';
@@ -53,6 +57,7 @@ const menu = [
     <meta property="og:image:alt" content="Logo da Tchê-Rex Games: um T-rex verde saindo de uma cuia de chimarrão" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="application/rss+xml" title="Devlog da Tchê-Rex" href="/devlog/rss.xml" />
+    {dados && <script type="application/ld+json" set:html={emJson(dados)} />}
   </head>
   <body>
     <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>

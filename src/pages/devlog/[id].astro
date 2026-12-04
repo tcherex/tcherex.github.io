@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { fichaPost } from '../../lib/dados-estruturados';
 
 export async function getStaticPaths() {
   const posts = await getCollection('devlog');
@@ -12,7 +13,7 @@ const { Content } = await render(post);
 const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<Base titulo={post.data.titulo} descricao={post.data.resumo}>
+<Base titulo={post.data.titulo} descricao={post.data.resumo} dados={fichaPost({ id: post.id, ...post.data })}>
   <article class="secao">
     <div class="container prosa">
       <a class="voltar" href="/devlog/">← Devlog</a>
