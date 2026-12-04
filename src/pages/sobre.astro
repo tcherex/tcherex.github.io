@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import emblema from '../assets/marca/tcherex-emblema-512.png';
 ---
 
 <Base titulo="Sobre" descricao="Quem faz a Tchê-Rex e no que a gente acredita.">
@@ -37,7 +39,7 @@ import Base from '../layouts/Base.astro';
         </p>
         <p>Quer contribuir? Leia o <a href="https://github.com/tcherex/.github/blob/main/CONTRIBUTING.md">guia de contribuição</a>.</p>
       </div>
-      <img class="selo" src="/marca/c-rex-selo-metal-simbolo.svg" alt="Selo modo metal: o T-rex rugindo dentro de um anel dourado" width="280" height="280" />
+      <Image class="selo" src={emblema} alt="O emblema da Tchê-Rex: o T-rex de lenço vermelho saindo da cuia" width={280} densities={[1, 2]} />
     </div>
   </section>
 </Base>
@@ -70,6 +72,7 @@ import Base from '../layouts/Base.astro';
   }
   .selo {
     width: 280px;
+    height: auto;
     position: sticky;
     top: 100px;
   }

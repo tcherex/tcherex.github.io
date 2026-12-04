@@ -20,7 +20,7 @@ npm run build    # gera dist/
 | Post do devlog | crie `src/content/devlog/AAAA-MM-DD-titulo.md` |
 | Cores e fontes | `src/styles/global.css` |
 | Cabeçalho e rodapé | `src/layouts/Base.astro` |
-| Logos e favicons | `public/marca/` e `public/favicon*` (gerados em `brand/`) |
+| Logos e favicons | `src/assets/marca/` (logos das páginas, otimizados no build), `public/marca/` (downloads da página Imprensa) e `public/favicon*`, `public/icon-*`; tudo gerado em `brand/oficial/` |
 
 Os campos de cada jogo e post estão em `src/content.config.ts`. Se faltar um campo, o build avisa.
 
@@ -30,5 +30,5 @@ Os campos de cada jogo e post estão em `src/content.config.ts`. Se faltar um ca
 ## Licença
 
 Código do site sob [PolyForm Noncommercial 1.0.0](LICENSE.md). Textos, logos e imagens sob
-[CC BY-NC-ND 4.0](LICENSE-ASSETS.txt). Nome e logo Tchê-Rex reservados. As fontes Fredoka, Nunito
-e Pirata One são da SIL Open Font License.
+[CC BY-NC-ND 4.0](LICENSE-ASSETS.txt). Nome e logo Tchê-Rex reservados. As fontes Fredoka e Nunito
+são da SIL Open Font License.

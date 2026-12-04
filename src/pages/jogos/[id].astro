@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 const { jogo } = Astro.props;
 const { titulo, repo, genero, status, resumo, tags, cor } = jogo.data;
 const { Content } = await render(jogo);
-const jogar = `https://tcherex.github.io/${repo}/`;
+const jogar = `/${repo}/`;
 const codigo = `https://github.com/tcherex/${repo}`;
 ---
 

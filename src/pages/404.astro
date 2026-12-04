@@ -1,11 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import emblema from '../assets/marca/tcherex-emblema-512.png';
 ---
 
 <Base titulo="Página não encontrada">
   <section class="secao">
     <div class="container centro">
-      <img src="/marca/b-rex-de-cuia-simbolo.svg" alt="" width="200" height="200" />
+      <Image src={emblema} alt="" width={200} densities={[1, 2]} />
       <h1>Bah, essa página sumiu na coxilha.</h1>
       <p>O rex procurou, mas o braço é curto. Tenta pela página inicial.</p>
       <a class="botao" href="/">Voltar para o início</a>

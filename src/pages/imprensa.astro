@@ -5,22 +5,23 @@ import Base from '../layouts/Base.astro';
 const jogos = (await getCollection('jogos')).sort((a, b) => a.data.ordem - b.data.ordem);
 
 const marca = [
-  { arquivo: 'logo-completo-1500x400.png', nome: 'Logo completo (PNG)', fundo: 'claro' },
-  { arquivo: 'b-rex-de-cuia-completo.svg', nome: 'Logo completo (SVG)', fundo: 'claro' },
-  { arquivo: 'icone-1024.png', nome: 'Ícone (PNG 1024)', fundo: 'claro' },
-  { arquivo: 'simbolo-1024.png', nome: 'Símbolo (PNG 1024)', fundo: 'claro' },
-  { arquivo: 'selo-metal-1024.png', nome: 'Selo modo metal (PNG 1024)', fundo: 'escuro' },
+  { arquivo: 'tcherex-horizontal.png', nome: 'Logo horizontal', fundo: 'claro' },
+  { arquivo: 'tcherex-vertical.png', nome: 'Logo vertical', fundo: 'claro' },
+  { arquivo: 'tcherex-emblema.png', nome: 'Emblema (sem texto)', fundo: 'claro' },
+  { arquivo: 'tcherex-horizontal-negativo.png', nome: 'Horizontal para fundo escuro', fundo: 'escuro' },
+  { arquivo: 'tcherex-vertical-negativo.png', nome: 'Vertical para fundo escuro', fundo: 'escuro' },
+  { arquivo: 'avatar-512.png', nome: 'Avatar (512 × 512)', fundo: 'claro' },
 ];
 
 const cores = [
-  ['Verde rex', '#3DBE6B'],
-  ['Roxo noite', '#3B2A63'],
-  ['Amarelo sol', '#FFD23F'],
-  ['Rosa', '#FF5FA2'],
-  ['Laranja', '#FF8A3D'],
+  ['Roxo do letreiro', '#170A22'],
+  ['Verde do letreiro', '#099C3F'],
+  ['Verde do rex', '#55DF5A'],
+  ['Verde-limão', '#E2FB8A'],
+  ['Vermelho do lenço', '#FD0E28'],
+  ['Marrom da cuia', '#91370A'],
+  ['Ouro do aro', '#FDC242'],
   ['Creme', '#FFF6E5'],
-  ['Preto metal', '#0E0E10'],
-  ['Vermelho lenço', '#C8102E'],
 ];
 ---
 
@@ -31,7 +32,8 @@ const cores = [
       <h1>Imprensa e criadores de conteúdo</h1>
       <p class="intro">
         Pode usar este material para falar da Tchê-Rex e dos jogos, em matérias, vídeos e streams. Só não altere
-        o logo nem use a marca como se fosse sua.
+        o logo nem use a marca como se fosse sua. Os PNGs têm fundo transparente; em fundo escuro, use as versões
+        próprias para fundo escuro.
       </p>
 
       <h2>Fatos rápidos</h2>
@@ -50,7 +52,7 @@ const cores = [
           marca.map((m) => (
             <li class={m.fundo}>
               <img src={`/marca/${m.arquivo}`} alt="" loading="lazy" />
-              <a href={`/marca/${m.arquivo}`} download>{m.nome}</a>
+              <a href={`/marca/${m.arquivo}`} download>{m.nome} (PNG)</a>
             </li>
           ))
         }
@@ -143,7 +145,7 @@ const cores = [
     background: #fff;
   }
   .grade-marca .escuro img {
-    background: var(--preto);
+    background: var(--roxo-escuro);
   }
   .grade-jogos {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

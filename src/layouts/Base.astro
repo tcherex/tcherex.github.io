@@ -1,5 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import '../styles/global.css';
+import logoHorizontal from '../assets/marca/tcherex-horizontal-600.png';
+import logoNegativo from '../assets/marca/tcherex-horizontal-negativo-600.png';
 
 interface Props {
   titulo?: string;
@@ -10,7 +13,7 @@ interface Props {
 const {
   titulo,
   descricao = 'Tchê-Rex Games: jogos 2D indie com folclore gaúcho, ruínas das Missões e um T-rex de cuia.',
-  imagem = '/marca/logo-completo-1500x400.png',
+  imagem = '/marca/og-1200x630.png',
 } = Astro.props;
 
 const tituloCompleto = titulo ? `${titulo} · Tchê-Rex Games` : 'Tchê-Rex Games';
@@ -34,9 +37,11 @@ const menu = [
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#3B2A63" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -45,6 +50,7 @@ const menu = [
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={imagemUrl} />
+    <meta property="og:image:alt" content="Logo da Tchê-Rex Games: um T-rex verde saindo de uma cuia de chimarrão" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="application/rss+xml" title="Devlog da Tchê-Rex" href="/devlog/rss.xml" />
   </head>
@@ -53,8 +59,7 @@ const menu = [
     <header class="topo">
       <div class="container topo-linha">
         <a href="/" class="marca" aria-label="Tchê-Rex Games, página inicial">
-          <img src="/marca/b-rex-de-cuia-icone.svg" alt="" width="44" height="44" />
-          <span>Tchê-<b>Rex</b></span>
+          <Image src={logoHorizontal} alt="" width={160} densities={[1, 2]} loading="eager" />
         </a>
         <nav aria-label="Principal">
           <ul>
@@ -79,8 +84,8 @@ const menu = [
     <footer class="rodape">
       <div class="container rodape-grade">
         <div>
-          <img src="/marca/b-rex-de-cuia-simbolo.svg" alt="" width="72" height="72" />
-          <p><b>Tchê-Rex Games</b><br />Jogos 2D indie do pampa missioneiro.</p>
+          <Image src={logoNegativo} alt="Tchê-Rex Games" width={220} densities={[1, 2]} class="rodape-logo" />
+          <p>Jogos 2D indie do pampa missioneiro.</p>
         </div>
         <div>
           <p class="rodape-titulo">Por aí</p>
@@ -98,7 +103,7 @@ const menu = [
           </p>
         </div>
       </div>
-      <p class="container rodape-fim">© {new Date().getFullYear()} Alysson Borges · Feito com chimarrão e heavy metal.</p>
+      <p class="container rodape-fim">© {new Date().getFullYear()} Alysson Borges · Feito com chimarrão e muita lenda.</p>
     </footer>
   </body>
 </html>
@@ -123,16 +128,11 @@ const menu = [
   .marca {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    text-decoration: none;
-    font-family: var(--fonte-titulo);
-    font-weight: 600;
-    font-size: 1.5rem;
-    color: var(--roxo);
+    padding-block: 0.35rem;
   }
-  .marca b {
-    color: var(--verde);
-    font-weight: 600;
+  .marca img {
+    width: 160px;
+    height: auto;
   }
   nav ul {
     display: flex;
@@ -169,12 +169,8 @@ const menu = [
       padding-block: 0.5rem;
       gap: 0.3rem;
     }
-    .marca {
-      font-size: 1.3rem;
-    }
     .marca img {
-      width: 36px;
-      height: 36px;
+      width: 120px;
     }
     nav a {
       padding: 0.3em 0.6em;
@@ -196,6 +192,11 @@ const menu = [
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 2rem;
+  }
+  .rodape-logo {
+    width: 220px;
+    height: auto;
+    margin-bottom: 0.5rem;
   }
   .rodape-grade ul {
     list-style: none;

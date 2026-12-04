@@ -10,7 +10,7 @@ eles ganharam uma casa: a **Tchê-Rex Games**.
 ### Por que um T-rex de cuia?
 
 Porque um dinossauro de braço curto tentando tomar chimarrão resume bem o espírito: muita vontade,
-alguma limitação e bastante humor. E porque, quando o jogo pede, o rex vira **modo metal**.
+alguma limitação e bastante humor. No logo ele já desistiu de alcançar a cuia e entrou nela.
 
 ### O que já tem para jogar
 
